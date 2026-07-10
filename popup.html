@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>文字数カウンター</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <img src="icons/icon16.png" alt="" class="header-icon" />
+      <h1 class="header-title">文字数カウンター</h1>
+    </header>
+
+    <!-- 選択テキストがある場合の表示 -->
+    <div id="result" class="result hidden">
+
+      <!-- スペース・改行を含む -->
+      <div class="section-label">スペース・改行を含む</div>
+      <div class="card card--primary">
+        <span class="card-label">文字数</span>
+        <div class="card-right">
+          <span class="card-value" id="raw-count-all">0</span>
+          <span class="card-unit">文字</span>
+        </div>
+      </div>
+      <div class="card">
+        <span class="card-label">半角換算</span>
+        <div class="card-right">
+          <span class="card-value" id="hankaku-count-all">0</span>
+          <span class="card-unit">文字</span>
+        </div>
+      </div>
+      <div class="card">
+        <span class="card-label">全角換算</span>
+        <div class="card-right">
+          <span class="card-value" id="zenkaku-count-all">0</span>
+          <span class="card-unit">文字</span>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- スペース・改行を除く -->
+      <div class="section-label">スペース・改行を除く</div>
+      <div class="card card--primary">
+        <span class="card-label">文字数</span>
+        <div class="card-right">
+          <span class="card-value" id="raw-count-pure">0</span>
+          <span class="card-unit">文字</span>
+        </div>
+      </div>
+      <div class="card">
+        <span class="card-label">半角換算</span>
+        <div class="card-right">
+          <span class="card-value" id="hankaku-count-pure">0</span>
+          <span class="card-unit">文字</span>
+        </div>
+      </div>
+      <div class="card">
+        <span class="card-label">全角換算</span>
+        <div class="card-right">
+          <span class="card-value" id="zenkaku-count-pure">0</span>
+          <span class="card-unit">文字</span>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- 選択テキストプレビュー -->
+      <div class="preview-wrap">
+        <span class="preview-label">選択テキスト</span>
+        <p class="preview-text" id="preview-text"></p>
+      </div>
+    </div>
+
+    <!-- 選択テキストがない場合のガイド -->
+    <div id="empty" class="empty">
+      <div class="empty-icon">📝</div>
+      <p class="empty-text">カウントしたいテキストを<br>範囲選択してから<br>このアイコンをクリックしてください</p>
+    </div>
+
+    <!-- エラー表示 -->
+    <div id="error" class="error hidden">
+      <div class="empty-icon">⚠️</div>
+      <p class="empty-text" id="error-text">テキストを取得できませんでした。<br>ページを再読み込みしてから<br>再度お試しください。</p>
+    </div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
