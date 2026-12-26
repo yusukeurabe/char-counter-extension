@@ -1,11 +1,13 @@
 {
   "manifest_version": 3,
   "name": "文字数カウンター（半角・全角）",
-  "version": "2.0.1",
+  "version": "2.1.0",
   "description": "テキストを範囲選択してアイコンをクリックすると、半角換算・全角換算の文字数を表示します。",
   "permissions": [
     "activeTab",
-    "scripting"
+    "scripting",
+    "storage",
+    "alarms"
   ],
   "background": {
     "service_worker": "background.js"
